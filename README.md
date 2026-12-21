@@ -1,7 +1,7 @@
 # موقع تطبيقات علي حافظ
 
 موقع ثابت عربي RTL (HTML/CSS/JS خفيف، من غير مكتبات) جاهز للنشر على GitHub Pages.
-**لسه مش منشور** — الملفات دي جاهزة بس، والنشر خطوة منفصلة بموافقة علي.
+**منشور** على https://alihafez980-afk.github.io/ali-apps/
 
 ## الصفحات
 - `index.html` — الرئيسية: التطبيقات، المميزات، اللقطات، المقالات
@@ -10,11 +10,9 @@
 - أماكن إعلانات موسومة «مساحة إعلانية» — **من غير أي كود AdSense وهمي**
 
 ## قبل النشر (مهم)
-1. **روابط التحميل**: عدّل `DOWNLOAD_URLS` في `assets/script.js` بروابط
-   GitHub Releases أو Google Play الحقيقية. طول ما هي فارغة، الأزرار معطلة
-   ومكتوب عليها «التحميل قريبًا». لا ترفع APK تجريبي/Debug-signed للعامة؛
-   انشر نسخة Release موقعة بمفتاحك أو رابط المتجر.
-2. **بريد التواصل**: عدّل `CONTACT_EMAIL` في نفس الملف.
+1. **رابط تحميل أذكاري**: مفعّل في `DOWNLOAD_URLS` في `assets/script.js`
+   ويربط بـGitHub Release إصدار 3.7.3: https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk
+2. **بريد التواصل**: alihafez980@gmail.com في صفحة التواصل وفوتر كل الصفحات.
 3. **الدومين**: استبدل `https://example.com/` في `index.html` و`sitemap.xml`
    و`robots.txt` بالدومين الحقيقي.
 4. راجع سياسة الخصوصية بعد تفعيل AdSense وحدّثها ببيانات الناشر.

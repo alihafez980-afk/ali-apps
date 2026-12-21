@@ -1,10 +1,10 @@
 // روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
-  azkar: "",        // مثال: https://github.com/USERNAME/REPO/releases/download/v1.0/azkar.apk
+  azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk",
   // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
 };
-const CONTACT_EMAIL = ""; // مثال: hello@example.com — يظهر في صفحة التواصل
+const CONTACT_EMAIL = "alihafez980@gmail.com"; // يظهر في صفحة التواصل والفوتر
 
 document.querySelectorAll("[data-download]").forEach((el) => {
   const url = DOWNLOAD_URLS[el.dataset.download];
@@ -17,14 +17,11 @@ document.querySelectorAll("[data-download]").forEach((el) => {
   }
 });
 
-const mail = document.querySelector("[data-contact-email]");
-if (mail) {
+document.querySelectorAll("[data-contact-email]").forEach((mail) => {
   if (CONTACT_EMAIL) {
-    mail.innerHTML = '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>";
-  } else {
-    mail.textContent = "هيتضاف بريد التواصل الرسمي مع إطلاق الموقع.";
+    mail.innerHTML = '<a href="mailto:' + CONTACT_EMAIL + '" dir="ltr">' + CONTACT_EMAIL + "</a>";
   }
-}
+});
 
 const menuBtn = document.querySelector(".menu-btn");
 const nav = document.querySelector(".nav nav");
