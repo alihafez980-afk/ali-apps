@@ -2,7 +2,7 @@
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk",
-  afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.0.0/afyamate-1.0.0.apk",
+  afyamate: "https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk",
   // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
 };
 const CONTACT_EMAIL = "alihafez980@gmail.com"; // يظهر في صفحة التواصل والفوتر
