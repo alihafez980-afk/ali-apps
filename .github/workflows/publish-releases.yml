@@ -1,0 +1,39 @@
+name: Publish APK Releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'downloads/*.apk'
+      - '.github/workflows/publish-releases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish releases for APKs in downloads/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for apk in downloads/*.apk; do
+            [ -f "$apk" ] || continue
+            base=$(basename "$apk")
+            tag="${base%.apk}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists, checking asset $base..."
+              has_asset=$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$base\") | .name")
+              if [ -z "$has_asset" ]; then
+                gh release upload "$tag" "$apk" --clobber
+              fi
+            else
+              echo "Creating release $tag with $apk..."
+              gh release create "$tag" "$apk" --title "$tag" --notes "Signed APK release $tag"
+            fi
+          done
